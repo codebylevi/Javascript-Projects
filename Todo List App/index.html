@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://kit.fontawesome.com/0b7f0757f0.js"
+      crossorigin="anonymous"
+    ></script>
+    <title>Todo List App</title>
+    <style>
+      /* General styles */
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .todo-container {
+        background: #fff;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        width: 350px;
+        max-width: 90%;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+        color: #333;
+      }
+
+      /* Input area */
+      .input-group {
+        display: flex;
+        margin-bottom: 15px;
+      }
+
+      .input-group input {
+        flex: 1;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px 0 0 8px;
+        outline: none;
+        font-size: 1rem;
+      }
+
+      .input-group button {
+        padding: 10px 15px;
+        border: none;
+        background: #4cafef;
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+        border-radius: 0 8px 8px 0;
+        transition: 0.2s;
+      }
+
+      .input-group button:hover {
+        background: #3b8ec5;
+      }
+
+      /* Todo list */
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      ul li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        font-size: 1rem;
+      }
+
+      /* Left side: checker + text */
+      .task-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Empty box for checker */
+      .checker {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: #4caf50; /* When you add FA icon */
+        cursor: pointer;
+      }
+
+      ul li.completed .task-text {
+        text-decoration: line-through;
+        color: #888;
+      }
+
+      /* Delete button */
+      .delete-btn {
+        background: none;
+        border: none;
+        color: #e74c3c;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .delete-btn:hover {
+        color: #c0392b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="todo-container">
+      <h1>My Todo List</h1>
+      <div class="input-group">
+        <input type="text" id="todo-input" placeholder="Add a new task..." />
+        <button id="add-btn">Add</button>
+      </div>
+      <ul id="todo-list"></ul>
+    </div>
+
+    <script>
+      const todoInput = document.getElementById("todo-input");
+      const todoList = document.querySelector("#todo-list");
+      const addBtn = document.getElementById("add-btn");
+
+      addBtn.addEventListener("click", addTodo);
+      todoInput.addEventListener("keydown", (e) => {
+        e.key === "Enter" && addTodo();
+      });
+
+      //   Add Task
+      function addTodo() {
+        if (todoInput.value == "") {
+          alert("Please Add A Task");
+        } else {
+          const li = document.createElement("li");
+
+          li.innerHTML = `
+            <div id="tasks" class="task-left">
+                <div class="checker">
+                </div>
+                <span id="task" class="task-text">${todoInput.value}</span>
+            </div>
+            <button id="delete-btn" class="delete-btn">✖</button>
+            `;
+
+          todoList.appendChild(li);
+          todoInput.value = "";
+        }
+      }
+
+      //   Check Task
+      todoList.addEventListener("click", (e) => {
+        if (e.target.classList.contains("checker")) {
+          e.target.innerHTML = '<i class="fa-solid fa-check"></i>';
+          e.target.parentElement.parentElement.classList.add("completed");
+        }
+      });
+
+      // Delete Task
+      todoList.addEventListener("click", (e) => {
+        if (e.target.classList.contains("delete-btn")) {
+          e.target.parentElement.remove();
+        }
+      });
+    </script>
+  </body>
+</html>
