@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f8f9fa;
+        margin: 0;
+        padding: 0;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        background: #343a40;
+        color: white;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .top-buttons {
+        display: flex;
+        gap: 10px;
+      }
+
+      .top-buttons button {
+        padding: 8px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        color: white;
+      }
+
+      .end-btn {
+        background: #dc3545;
+      }
+
+      .check-btn {
+        background: #28a745;
+      }
+
+      .quiz-container {
+        max-width: 800px;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .question {
+        margin-bottom: 20px;
+      }
+
+      .question h3 {
+        margin-bottom: 10px;
+      }
+
+      .options label {
+        display: block;
+        margin-bottom: 8px;
+        background: #f1f1f1;
+        padding: 8px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .options label:hover {
+        background: #e2e6ea;
+      }
+
+      input[type="radio"] {
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Quiz App</h1>
+      <div class="top-buttons">
+        <button class="end-btn">End Exam</button>
+        <button class="check-btn">Check Results</button>
+      </div>
+    </header>
+
+    <div class="quiz-container">
+      <!-- Dummy Questions -->
+      <div class="question">
+        <h3>1. What does CPU stand for</h3>
+        <div class="options">
+          <label
+            ><input type="radio" name="a" /> A. Central Processing Unit</label
+          >
+          <label><input type="radio" name="b" /> B. Central Power Unit</label>
+          <label
+            ><input type="radio" name="c" /> C. Computer Processing
+            Utility</label
+          >
+          <label
+            ><input type="radio" name="d" /> D. Control Processing Unit</label
+          >
+        </div>
+      </div>
+
+      <div class="question">
+        <h3>2. Which of these is an input device</h3>
+        <div class="options">
+          <label><input type="radio" name="a" /> A. Monitor</label>
+          <label><input type="radio" name="b" /> B. Keyboard</label>
+          <label><input type="radio" name="c" /> C. Printer</label>
+          <label><input type="radio" name="d" /> D. Speaker</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <h3>3. Which number system does a computer use</h3>
+        <div class="options">
+          <label><input type="radio" name="a" /> A. Decimal</label>
+          <label><input type="radio" name="b" /> B. Binary</label>
+          <label><input type="radio" name="c" /> C. Octal</label>
+          <label><input type="radio" name="d" /> D. Hexadecimal</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <h3>4. Which of these is system software</h3>
+        <div class="options">
+          <label><input type="radio" name="a" /> A. Microsoft Word</label>
+          <label><input type="radio" name="b" /> B. Windows</label>
+          <label><input type="radio" name="c" /> C. Photoshop</label>
+          <label><input type="radio" name="d" /> D. Chrome</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <h3>5. RAM is…</h3>
+        <div class="options">
+          <label><input type="radio" name="a" /> A. Read And Manage</label>
+          <label><input type="radio" name="b" /> B. Random Access Memory</label>
+          <label><input type="radio" name="c" /> C. Run Access Module</label>
+          <label><input type="radio" name="d" /> D. Rapid Action Machine</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <h3>6. Which one is NOT a programming language</h3>
+        <div class="options">
+          <label><input type="radio" name="a" /> A. Python</label>
+          <label><input type="radio" name="b" /> B. Java</label>
+          <label><input type="radio" name="c" /> C. Html</label>
+          <label><input type="radio" name="d" /> D. C++</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <h3>7. What does URL stand for</h3>
+        <div class="options">
+          <label
+            ><input type="radio" name="a" /> A. Universal Resource
+            Locator</label
+          >
+          <label
+            ><input type="radio" name="b" /> B. Uniform Resource Locator</label
+          >
+          <label><input type="radio" name="c" /> C. Uniform Remote Link</label>
+          <label><input type="radio" name="d" /> D. User Resource Link</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <h3>8. Which storage is volatile</h3>
+        <div class="options">
+          <label><input type="radio" name="a" /> A. Hard Disk</label>
+          <label><input type="radio" name="b" /> B. SSD</label>
+          <label><input type="radio" name="c" /> C. RAM</label>
+          <label><input type="radio" name="d" /> D. DVD</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <h3>9. Which of the following is an operating system</h3>
+        <div class="options">
+          <label><input type="radio" name="a" /> A. Excel</label>
+          <label><input type="radio" name="b" /> B. Android</label>
+          <label><input type="radio" name="c" /> C. Firefox</label>
+          <label><input type="radio" name="d" /> D. Oracle</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <h3>10. The smallest unit of data in a computer is</h3>
+        <div class="options">
+          <label><input type="radio" name="a" /> A. Byte</label>
+          <label><input type="radio" name="b" /> B. Bit</label>
+          <label><input type="radio" name="c" /> C. Nibble</label>
+          <label><input type="radio" name="d" /> D. Word</label>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
